@@ -1,35 +1,45 @@
-# inventory-Api
+# Django Inventory API
 
-To run this app on your local machine you can simply follow the instructions given below.
+Lightweight REST API for managing suppliers and products built with Django and Django REST Framework.
 
-To install dependencies you can run
+## Project Structure
 
-`pip install -r requirements.txt`
+```text
+Inventory-Api/
+├── api/               # REST API views & serializers
+├── inventory/         # Supplier & Product models
+├── product/           # Product module
+├── kiratech/          # Django project config
+├── static/
+├── templates/
+├── manage.py
+└── requirements.txt
+```
 
-To create superuser run this command:
+## Database Design
 
-`python manage.py createsuperuser`
+```mermaid
+erDiagram
+    Supplier ||--o{ Product : "supplies"
 
-and then enter your username, email and password.
+    Supplier {
+        int id PK
+    }
+    Product {
+        int id PK
+        int supplier_id FK
+    }
+```
 
-To make migrations :
+## Running Locally
 
-`python manage.py migrate`
+```bash
+python -m venv venv && source venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
 
-To run server :
+---
 
-`python manage.py runserver`
-
-After starting server go to your web browser and visit
-
-`http://127.0.0.1:8000/inventory/`
-
-for api
-
-`http://127.0.0.1:8000/api/inventory/`
-
-and for admin module visit
-
-`http://localhost:8000/admin`
-
-and login using superuser credentials.
+Built by **Md Shamsuzzaman (Rafi)** | [asyncrafi.github.io](https://asyncrafi.github.io/) | [LinkedIn](https://www.linkedin.com/in/asyncrafi)
